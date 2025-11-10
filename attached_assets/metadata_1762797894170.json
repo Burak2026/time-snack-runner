@@ -1,0 +1,5 @@
+{
+  "name": "Time Snack Runner",
+  "description": "A casual endless runner game where you travel through time, collect snacks from different eras, and dodge thematic obstacles. The goal is to get the highest score possible.",
+  "requestFramePermissions": []
+}
