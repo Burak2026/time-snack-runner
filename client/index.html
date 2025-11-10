@@ -2,13 +2,144 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Snack Runner - Travel Through Time!</title>
+    <meta name="description" content="An exciting endless runner game where you travel through eras collecting snacks! Play Time Snack Runner now!">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fira+Code:wght@300..700&family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Oxanium:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+      @keyframes pulse-once {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+      }
+      .animate-pulse-once {
+        animation: pulse-once 0.3s ease-in-out;
+      }
+       @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+      }
+      .animate-shake {
+        animation: shake 0.3s ease-in-out;
+      }
+      @keyframes speed-up-hud {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        50% { transform: translateY(-10px) scale(1.1); }
+        100% { transform: translateY(0) scale(1); opacity: 0; }
+      }
+      .animate-speed-up-hud {
+        animation: speed-up-hud 700ms ease-out forwards;
+      }
+      @keyframes laser-beam {
+        0% { opacity: 0.6; transform: scaleX(0.8); }
+        50% { opacity: 1; transform: scaleX(1); }
+        100% { opacity: 0.6; transform: scaleX(0.8); }
+      }
+      .animate-laser-beam {
+          animation: laser-beam 200ms ease-in-out infinite;
+          border-radius: 5px;
+      }
+      @keyframes hit-flash {
+        0% { opacity: 0.6; }
+        100% { opacity: 0; }
+      }
+      .animate-hit-flash {
+        animation: hit-flash 0.3s ease-out forwards;
+      }
+      @keyframes fade-out-shrink {
+        from { transform: scale(1); opacity: 1; }
+        to { transform: scale(0.5); opacity: 0; }
+      }
+      .animate-fade-out-shrink {
+        animation: fade-out-shrink 0.3s ease-out forwards;
+      }
+      @keyframes move-clouds {
+        0% { background-position: 0 0; }
+        100% { background-position: 100% 0; }
+      }
+      .clouds {
+        position: absolute;
+        top: 10%;
+        left: 0;
+        width: 100%;
+        height: 20%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="%23FFFFFF" d="M416 256c0-61.9-50.1-112-112-112-43.1 0-81 24.3-99.6 60.1-13.3-9.4-28.7-14.8-45.1-14.8-48.5 0-88 39.5-88 88 0 7.3 1 14.4 2.7 21.2C30.1 306.9 0 349.3 0 400c0 44.2 35.8 80 80 80h320c53 0 96-43 96-96s-43-96-96-96zm0 160H80c-35.3 0-64-28.7-64-64 0-41.2 30.6-75.5 70.3-82.3 3.4-0.6 6.1-3.2 6.7-6.6 2.3-12.8 3.9-25.9 3.9-39.1 0-35.3 28.7-64 64-64 13.3 0 25.9 4.1 36.7 11.5 4.6 3.1 10.3 4.2 15.6 3.1 17.8-3.7 36.3-5.6 55-5.6 88.4 0 160 71.6 160 160z"/></svg>') repeat-x;
+        background-size: contain;
+        animation: move-clouds 60s linear infinite;
+        opacity: 0.3;
+      }
+      @keyframes flicker-neon {
+        0%, 18%, 22%, 25%, 53%, 57%, 100% {
+            box-shadow: 0 0 4px #fff, 0 0 11px #fff, 0 0 19px #fff, 0 0 40px #f09, 0 0 80px #f09, 0 0 90px #f09, 0 0 100px #f09, 0 0 150px #f09;
+        }
+        20%, 24%, 55% {
+            box-shadow: none;
+        }
+      }
+      .neon-line {
+        position: absolute;
+        height: 2px;
+        background-color: #fff;
+        animation: flicker-neon 3s infinite;
+      }
+      @keyframes scan-lines {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(100%); }
+      }
+      .scan-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: rgba(0, 255, 255, 0.3);
+        animation: scan-lines 4s linear infinite;
+      }
+      @keyframes shield-pulse {
+        0% {
+          box-shadow: 0 0 12px 3px rgba(59, 130, 246, 0.6), inset 0 0 5px 2px rgba(59, 130, 246, 0.4);
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        50% {
+          box-shadow: 0 0 20px 8px rgba(59, 130, 246, 0.9), inset 0 0 8px 4px rgba(59, 130, 246, 0.6);
+          transform: scale(1.05);
+          opacity: 1;
+        }
+        100% {
+          box-shadow: 0 0 12px 3px rgba(59, 130, 246, 0.6), inset 0 0 5px 2px rgba(59, 130, 246, 0.4);
+          transform: scale(1);
+          opacity: 0.8;
+        }
+      }
+      .animate-shield-pulse {
+        animation: shield-pulse 1.5s ease-in-out infinite;
+      }
+      @keyframes charge-up {
+        0%, 100% {
+          transform: scale(1);
+          filter: drop-shadow(0 0 3px rgba(255, 255, 100, 0.8));
+        }
+        50% {
+          transform: scale(1.2);
+          filter: drop-shadow(0 0 10px rgba(255, 50, 50, 1));
+        }
+      }
+      .animate-charge-up {
+        animation: charge-up 250ms ease-in-out infinite;
+      }
+      
+      body {
+        font-family: 'Press Start 2P', cursive;
+      }
+    </style>
   </head>
-  <body>
+  <body class="bg-gray-900 text-white overflow-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
